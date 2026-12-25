@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sneh Manav Seva Charitable Trust</title>
+<meta name="description" content="Sneh Manav Seva Charitable Trust — education, health, food, women and children, environment and disaster relief.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#243024;min-height:100vh;overflow-x:hidden;
+background:linear-gradient(120deg,#fff8ec,#eef7ee,#fff1f4,#eef4ff,#fff8ec);background-size:300% 300%;animation:bgFlow 18s ease infinite}
+@keyframes bgFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.petal,.heart,.bubble{position:fixed;pointer-events:none;z-index:0;opacity:.75}
+.petal{top:-40px;font-size:22px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(340deg)}}
+.heart{bottom:-40px;font-size:20px;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh) rotate(-20deg);opacity:0}}
+.bubble{bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffffcc,#bfe3ff55);animation:rise linear infinite}
+.wrap{max-width:980px;margin:0 auto;padding:16px;position:relative;z-index:1}
+.topbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;backdrop-filter:blur(8px)}
+.btn{border:2px solid #1d5c3a;background:#fff;color:#1d5c3a;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;transition:.25s;animation:bounceSoft 3s ease-in-out infinite}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 20px #1d5c3a33}
+.btn.primary{background:#b95c10;border-color:#b95c10;color:#fff}
+.btn.green{background:#1d5c3a;color:#fff}
+@keyframes bounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.notice{background:#1d5c3a;color:#fff;text-align:center;padding:12px;border-radius:14px;font-weight:700;margin:10px 0;animation:pulseGlow 2.4s infinite}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 #1d5c3a55}50%{box-shadow:0 0 0 10px #1d5c3a00}}
+.hero{text-align:center;padding:34px 10px;animation:fadeUp .9s ease both}
+.tagline{color:#b95c10;font-weight:800;animation:sway 3.5s ease-in-out infinite;display:inline-block}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#173d27,#2e7d4f,#b95c10,#173d27);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleFlow 7s linear infinite}
+@keyframes titleFlow{to{background-position:250% 0}}
+.hero p{max-width:720px;margin:0 auto 20px;font-size:18px;line-height:1.6;color:#4a5548}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+section{margin:34px 0;animation:fadeUp .9s ease both}
+h2{font-size:30px;margin-bottom:16px;color:#173d27}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#ffffffdd;border-radius:20px;padding:22px;box-shadow:0 10px 28px #00000014;transition:.3s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 18px 36px #1d5c3a2b}
+.card .icon{font-size:40px;display:inline-block;animation:dance 2.6s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-6px)}}
+.slider{position:relative;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 34px #0002}
+.slide{display:none;aspect-ratio:16/9;width:100%;object-fit:cover;animation:zoomSlow 7s ease both}
+.slide.active{display:block}
+@keyframes zoomSlow{from{transform:scale(1)}to{transform:scale(1.07)}}
+.slide iframe{width:100%;height:100%;border:0}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#ffffffd9;font-size:22px;cursor:pointer;z-index:2}
+.arrow.left{left:10px}.arrow.right{right:10px}
+.dots{text-align:center;padding:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9d6c9;margin:0 4px;cursor:pointer}.dot.on{background:#1d5c3a;transform:scale(1.35)}
+.caption{text-align:center;padding:0 12px 12px;color:#556}
+form,.panel{background:#ffffffea;border-radius:22px;padding:22px;box-shadow:0 12px 30px #0001}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:2px solid #d7e2d7;border-radius:12px;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#2e7d4f;box-shadow:0 0 0 4px #2e7d4f22}
+.qr{max-width:280px;width:100%;border-radius:16px;display:block;margin:14px auto;animation:floaty 3.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:24px;animation:pop .35s ease both;max-height:92vh;overflow:auto}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:none}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:9px 14px;border-radius:999px;border:2px solid #1d5c3a;background:#fff;cursor:pointer;font-weight:700}
+.tab.on{background:#1d5c3a;color:#fff}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:14px;color:#667}
+.item{border:1px solid #e0e8e0;border-radius:14px;padding:14px;margin:10px 0;background:#fff}
+footer{text-align:center;padding:30px 10px;color:#667}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d27;color:#fff;padding:13px 20px;border-radius:999px;z-index:30;display:none;font-weight:700}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<div class="wrap">
+  <div class="topbar">
+    <button class="btn" onclick="goBack()">← Back</button>
+    <div class="row">
+      <button class="btn primary" onclick="scrollToId('donate')">Donate</button>
+      <button class="btn" onclick="openLogin()">Login</button>
+    </div>
+  </div>
+  <div id="notice" class="notice hidden"></div>
+
+  <main id="clientPage">
+    <div class="hero">
+      <span class="tagline" id="tagline">🙏 Service is the greatest duty</span>
+      <h1 id="trustName">Sneh Manav Seva Charitable Trust</h1>
+      <p id="about"></p>
+      <div class="row" style="justify-content:center">
+        <button class="btn green" onclick="scrollToId('formSection')">Fill the Form</button>
+        <button class="btn primary" onclick="scrollToId('donate')">Donate — no login needed</button>
+      </div>
+    </div>
+
+    <section id="mediaSection" class="hidden">
+      <h2>Photos &amp; Videos</h2>
+      <div class="slider" id="slider"></div>
+      <div class="dots" id="dots"></div>
+      <div class="caption" id="slideCaption"></div>
+    </section>
+
+    <section>
+      <h2>Our Work</h2>
+      <div class="cards" id="workCards"></div>
+    </section>
+
+    <section id="customSections"></section>
+
+    <section id="donate">
+      <h2>Donation</h2>
+      <div class="panel" style="text-align:center">
+        <p><b>Donate directly — no form, no login needed.</b></p>
+        <div id="moneyBox"></div>
+      </div>
+    </section>
+
+    <section id="formSection">
+      <h2>Form</h2>
+      <form id="joinForm">
+        <label>Your Name *</label><input name="name" required>
+        <label>Mobile Number *</label><input name="mobile" required inputmode="tel">
+        <label>Email</label><input name="email" type="email">
+        <label>City / Village</label><input name="city">
+        <label>I am interested in</label>
+        <select name="interest">
+          <option>Volunteer</option><option>Member</option><option>Education</option>
+          <option>Health</option><option>Food</option><option>Other Seva</option>
+        </select>
+        <br><button class="btn green" type="submit" style="width:100%">Submit Form</button>
+      </form>
+    </section>
+
+    <section id="contactSection">
+      <h2>Contact</h2>
+      <div class="panel" id="contactBox">Contact details will be added soon.</div>
+    </section>
+  </main>
+
+  <main id="adminPage" class="hidden">
+    <h2>Admin Panel</h2>
+    <div class="tabs" id="adminTabs"></div>
+    <div id="adminBody" class="panel"></div>
+  </main>
+
+  <main id="memberPage" class="hidden">
+    <h2>My Member Card</h2>
+    <div class="panel" id="memberBody"></div>
+  </main>
+
+  <footer id="footerText">Sneh Manav Seva Charitable Trust</footer>
+</div>
+
+<div class="modal" id="loginModal">
+  <div class="sheet">
+    <button class="btn" onclick="closeLogin()">← Back</button>
+    <h2 style="margin-top:14px">Login</h2>
+    <div class="tabs">
+      <button class="tab on" id="tabMember" onclick="loginTab('member')">Member Login</button>
+      <button class="tab" id="tabAdmin" onclick="loginTab('admin')">Login as Admin</button>
+    </div>
+    <div id="memberLogin">
+      <label>Mobile Number</label><input id="otpMobile" inputmode="tel" placeholder="10 digit mobile number">
+      <br><button class="btn green" style="width:100%" onclick="requestOtp()">Get OTP</button>
+      <div id="otpStep" class="hidden">
+        <label>OTP Code</label><input id="otpCode" inputmode="numeric" placeholder="6 digit OTP">
+        <p class="small">Admin will send your OTP on WhatsApp or SMS.</p>
+        <br><button class="btn primary" style="width:100%" onclick="verifyOtp()">Login</button>
+      </div>
+    </div>
+    <div id="adminLogin" class="hidden">
+      <label>Admin Password</label><input id="adminPass" type="password">
+      <br><button class="btn green" style="width:100%" onclick="adminLogin()">Login as Admin</button>
+    </div>
+    <br><button class="btn" style="width:100%" onclick="closeLogin();scrollToId('donate')">Donate Without Login</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let STATE=null, SUBMISSIONS=[], OTPS=[], adminToken=sessionStorage.getItem('adminToken')||'';
+let slideIdx=0, slideTimer=null, viewStack=['client'];
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function showView(name){
+  ['client','admin','member'].forEach(v=>document.getElementById(v+'Page').classList.toggle('hidden',v!==name));
+  if(viewStack[viewStack.length-1]!==name)viewStack.push(name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goBack(){
+  if(document.getElementById('loginModal').classList.contains('open'))return closeLogin();
+  if(viewStack.length>1){viewStack.pop();const prev=viewStack[viewStack.length-1];
+    ['client','admin','member'].forEach(v=>document.getElementById(v+'Page').classList.toggle('hidden',v!==prev));}
+  else window.scrollTo({top:0,behavior:'smooth'});
+}
+// floating animation pieces
+(function(){const fx=document.getElementById('fx');const icons=['🌸','🍃','✨','🌼'];
+for(let i=0;i<16;i++){const s=document.createElement('span');s.className='petal';s.textContent=icons[i%4];
+s.style.left=Math.random()*100+'vw';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*12)+'s';fx.appendChild(s)}
+for(let i=0;i<10;i++){const s=document.createElement('span');s.className='heart';s.textContent='💚';
+s.style.left=Math.random()*100+'vw';s.style.animationDuration=(10+Math.random()*9)+'s';s.style.animationDelay=(-Math.random()*12)+'s';fx.appendChild(s)}
+for(let i=0;i<12;i++){const s=document.createElement('span');s.className='bubble';const z=14+Math.random()*44;
+s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'vw';
+s.style.animationDuration=(11+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*12)+'s';fx.appendChild(s)}})();
+
+async function api(path,opts={}){
+  const headers={'Content-Type':'application/json',...(opts.headers||{})};
+  if(adminToken)headers['x-admin-token']=adminToken;
+  const r=await fetch(path,{...opts,headers});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error||'Something went wrong');
+  return d;
+}
+async function loadData(){
+  try{const d=await api('/api/data');STATE=d.state;SUBMISSIONS=d.submissions||[];OTPS=d.otps||[];
+    if(d.demoMode)console.log('Demo mode: add Supabase env vars for permanent data.');
+  }catch(e){toast(e.message);return}
+  renderClient();
+}
+function renderClient(){
+  const s=STATE;
+  document.title=s.trustName;
+  document.getElementById('trustName').textContent=s.trustName;
+  document.getElementById('tagline').textContent='🙏 '+s.tagline;
+  document.getElementById('about').textContent=s.about;
+  document.getElementById('footerText').textContent=s.trustName;
+  const n=document.getElementById('notice');
+  if(s.notice){n.textContent='📢 '+s.notice;n.classList.remove('hidden')}else n.classList.add('hidden');
+  document.getElementById('workCards').innerHTML=(s.workAreas||[]).map(w=>
+    `<div class="card"><span class="icon">${esc(w.icon)}</span><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('');
+  // slider (horizontal 16:9)
+  const media=s.media||[];
+  document.getElementById('mediaSection').classList.toggle('hidden',!media.length);
+  const slider=document.getElementById('slider');
+  slider.innerHTML=media.map((m,i)=>{
+    if(m.type==='video')return `<div class="slide ${i===slideIdx?'active':''}"><iframe src="${esc(m.url)}" allowfullscreen></iframe></div>`;
+    return `<img class="slide ${i===slideIdx?'active':''}" src="${esc(m.url)}" alt="${esc(m.caption||'Photo')}">`;
+  }).join('')+(media.length>1?`<button class="arrow left" onclick="moveSlide(-1)">‹</button><button class="arrow right" onclick="moveSlide(1)">›</button>`:'');
+  document.getElementById('dots').innerHTML=media.map((m,i)=>`<span class="dot ${i===slideIdx?'on':''}" onclick="setSlide(${i})"></span>`).join('');
+  document.getElementById('slideCaption').textContent=media.length?((media[slideIdx].caption||'')+'  ('+(slideIdx+1)+'/'+media.length+')'):'';
+  clearInterval(slideTimer);
+  if(media.length>1)slideTimer=setInterval(()=>moveSlide(1),4500);
+  // custom sections
+  document.getElementById('customSections').innerHTML=(s.sections||[]).filter(x=>!x.hidden).map(x=>
+    `<section><h2>${esc(x.title)}</h2><div class="panel">${esc(x.text)}</div></section>`).join('');
+  // money
+  const m=s.money||{};let mh='';
+  if(m.qrImage)mh+=`<img class="qr" src="${esc(m.qrImage)}" alt="Donation QR">`;
+  if(m.upiId)mh+=`<p>UPI ID: <b>${esc(m.upiId)}</b> <button class="btn" onclick="navigator.clipboard.writeText('${esc(m.upiId)}');toast('UPI ID copied')">Copy</button></p>`;
+  if(m.bankName||m.accountNumber)mh+=`<p>${esc(m.bankName)}<br>${esc(m.accountName)}<br>A/C: ${esc(m.accountNumber)}<br>IFSC: ${esc(m.ifsc)}</p>`;
+  document.getElementById('moneyBox').innerHTML=mh||'<p class="small">QR / UPI details will be added soon by Admin.</p>';
+  // contact
+  const c=s.contact||{};let ch='';
+  if(c.mobile)ch+=`<p>📞 <a href="tel:${esc(c.mobile)}">${esc(c.mobile)}</a></p>`;
+  if(c.whatsapp)ch+=`<p>💬 <a href="https://wa.me/${esc(c.whatsapp.replace(/\D/g,''))}">WhatsApp</a></p>`;
+  if(c.email)ch+=`<p>✉️ ${esc(c.email)}</p>`;
+  if(c.address)ch+=`<p>📍 ${esc(c.address)}</p>`;
+  document.getElementById('contactBox').innerHTML=ch||'Contact details will be added soon.';
+}
+function setSlide(i){slideIdx=i;renderClient()}
+function moveSlide(d){const n=(STATE.media||[]).length;if(!n)return;slideIdx=(slideIdx+d+n)%n;renderClient()}
+
+document.getElementById('joinForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  try{await api('/api/submit',{method:'POST',body:JSON.stringify(data)});
+    toast('Thank you! Your form has been received. ❤️');e.target.reset();
+  }catch(err){toast(err.message)}
+});
+
+// Login
+function openLogin(){document.getElementById('loginModal').classList.add('open')}
+function closeLogin(){document.getElementById('loginModal').classList.remove('open')}
+function loginTab(t){
+  document.getElementById('tabMember').classList.toggle('on',t==='member');
+  document.getElementById('tabAdmin').classList.toggle('on',t==='admin');
+  document.getElementById('memberLogin').classList.toggle('hidden',t!=='member');
+  document.getElementById('adminLogin').classList.toggle('hidden',t!=='admin');
+}
+async function requestOtp(){
+  try{const d=await api('/api/login',{method:'POST',body:JSON.stringify({type:'otp-request',mobile:document.getElementById('otpMobile').value})});
+    document.getElementById('otpStep').classList.remove('hidden');toast(d.message);
+  }catch(e){toast(e.message)}
+}
+async function verifyOtp(){
+  try{const d=await api('/api/login',{method:'POST',body:JSON.stringify({type:'otp-verify',mobile:document.getElementById('otpMobile').value,code:document.getElementById('otpCode').value})});
+    closeLogin();
+    document.getElementById('memberBody').innerHTML=d.member?
+      `<h3>${esc(d.member.name)}</h3><p>Mobile: ${esc(d.member.mobile)}</p><p>Status: ${esc(d.member.status||'Active')}</p><p>Work: ${esc(d.member.work||'Volunteer')}</p>`:
+      `<h3>Welcome!</h3><p>Mobile: ${esc(d.mobile)}</p><p class="small">Your member details will be added by Admin.</p>`;
+    showView('member');
+  }catch(e){toast(e.message)}
+}
+async function adminLogin(){
+  try{const d=await api('/api/login',{method:'POST',body:JSON.stringify({type:'admin',password:document.getElementById('adminPass').value})});
+    adminToken=d.token;sessionStorage.setItem('adminToken',adminToken);
+    closeLogin();await loadData();openAdmin('dashboard');toast('Welcome Admin ✅');
+  }catch(e){toast(e.message)}
+}
+</script>
+<script>
+// ---------- Admin Panel ----------
+const ADMIN_TABS=[['dashboard','Dashboard'],['members','Members'],['notice','Send Notice'],['media','Photo / Video'],['money','Money / QR'],['website','Website Text'],['sections','New Sections'],['work','Work Areas'],['contact','Contact']];
+let adminTab='dashboard';
+function openAdmin(tab){adminTab=tab||'dashboard';showView('admin');renderAdmin()}
+async function saveState(){await api('/api/admin',{method:'POST',body:JSON.stringify({action:'save-state',state:STATE})});renderClient()}
+function field(label,id,val,type){return `<label>${label}</label><input id="${id}" type="${type||'text'}" value="${esc(val||'')}">`}
+function renderAdmin(){
+  document.getElementById('adminTabs').innerHTML=ADMIN_TABS.map(([k,l])=>`<button class="tab ${k===adminTab?'on':''}" onclick="openAdmin('${k}')">${l}</button>`).join('')
+    +`<button class="tab" onclick="adminToken='';sessionStorage.removeItem('adminToken');showView('client')">Logout</button>`;
+  const b=document.getElementById('adminBody');const s=STATE;
+  if(adminTab==='dashboard'){
+    b.innerHTML=`<h3>Dashboard</h3><p>Forms received: <b>${SUBMISSIONS.length}</b></p><p>Members: <b>${(s.members||[]).length}</b></p><p>Photos/Videos: <b>${(s.media||[]).length}</b></p>
+    <h3 style="margin-top:18px">OTP Requests</h3>`+(OTPS.length?OTPS.map(o=>`<div class="item"><b>${esc(o.mobile)}</b> — OTP: <b>${esc(o.code)}</b><div class="row" style="margin-top:8px">
+      <a class="btn" target="_blank" href="https://wa.me/91${esc(o.mobile)}?text=${encodeURIComponent('Your Sneh Manav Seva OTP is '+o.code)}">WhatsApp OTP</a>
+      <a class="btn" href="sms:+91${esc(o.mobile)}?body=${encodeURIComponent('Your Sneh Manav Seva OTP is '+o.code)}">SMS OTP</a></div></div>`).join(''):'<p class="small">No OTP requests yet.</p>')
+    +`<h3 style="margin-top:18px">Forms Received</h3>`+(SUBMISSIONS.length?SUBMISSIONS.map(x=>`<div class="item"><b>${esc(x.name)}</b><br>${esc(x.mobile)} ${esc(x.email||'')}<br>${esc(x.city||'')} — ${esc(x.interest||'')}
+      <div class="row" style="margin-top:8px"><a class="btn" href="tel:${esc(x.mobile)}">Call</a>
+      <a class="btn" target="_blank" href="https://wa.me/91${esc(String(x.mobile).replace(/\D/g,'').slice(-10))}">WhatsApp</a>
+      <button class="btn" onclick="addMemberFromForm('${esc(x.name)}','${esc(x.mobile)}')">Make Member</button>
+      <button class="btn" onclick="deleteSubmission('${esc(x.id)}')">Delete</button></div></div>`).join(''):'<p class="small">No forms yet.</p>');
+  }
+  if(adminTab==='members'){
+    b.innerHTML=`<h3>Members / Volunteers</h3><div id="memberList">`+(s.members||[]).map((m,i)=>`<div class="item">
+      ${field('Name','mName'+i,m.name)}${field('Mobile','mMobile'+i,m.mobile)}${field('Work','mWork'+i,m.work)}
+      <label>Status</label><select id="mStatus${i}"><option ${m.status==='Active'?'selected':''}>Active</option><option ${m.status==='Inactive'?'selected':''}>Inactive</option></select>
+      <div class="row" style="margin-top:10px"><button class="btn green" onclick="saveMember(${i})">Save</button>
+      <button class="btn" onclick="deleteMember(${i})">Delete</button></div></div>`).join('')+`</div>
+      <h3 style="margin-top:16px">Add Member</h3>${field('Name','newMName','')}${field('Mobile','newMMobile','')}${field('Work','newMWork','Volunteer')}
+      <br><button class="btn green" onclick="addMember()">Add Member</button>`;
+  }
+  if(adminTab==='notice'){
+    b.innerHTML=`<h3>Send Notice</h3><p class="small">This notice shows on the whole website.</p>
+      <label>Notice</label><textarea id="noticeText" rows="3">${esc(s.notice||'')}</textarea>
+      <br><div class="row"><button class="btn green" onclick="STATE.notice=document.getElementById('noticeText').value;saveState().then(()=>toast('Notice live ✅'))">Publish Notice</button>
+      <button class="btn" onclick="STATE.notice='';saveState().then(()=>{renderAdmin();toast('Notice removed')})">Remove Notice</button></div>`;
+  }
+  if(adminTab==='media'){
+    b.innerHTML=`<h3>Photo / Video (first page slider, horizontal)</h3>`+(s.media||[]).map((m,i)=>`<div class="item"><b>${esc(m.type)}</b> — ${esc(m.caption||'')}<br><span class="small">${esc(m.url)}</span>
+      <div class="row" style="margin-top:8px"><button class="btn" onclick="moveMedia(${i},-1)">↑ Up</button><button class="btn" onclick="moveMedia(${i},1)">↓ Down</button>
+      <button class="btn" onclick="STATE.media.splice(${i},1);saveState().then(renderAdmin)">Delete</button></div></div>`).join('')
+      +`<h3 style="margin-top:16px">Add Photo</h3><label>Photo file</label><input type="file" accept="image/*" id="photoFile">
+      ${field('Caption','photoCaption','')}<br><button class="btn green" onclick="addPhoto()">Upload Photo</button>
+      <h3 style="margin-top:16px">Add Video (YouTube embed link)</h3>${field('Video embed URL','videoUrl','')}${field('Caption','videoCaption','')}
+      <br><button class="btn green" onclick="addVideo()">Add Video</button>`;
+  }
+  if(adminTab==='money'){
+    const m=s.money||{};
+    b.innerHTML=`<h3>Money / Donation</h3><label>QR Photo</label><input type="file" accept="image/*" id="qrFile">
+      ${m.qrImage?`<img class="qr" src="${esc(m.qrImage)}">`:''}
+      ${field('UPI ID','upiId',m.upiId)}${field('Bank Name','bankName',m.bankName)}${field('Account Name','accountName',m.accountName)}
+      ${field('Account Number','accountNumber',m.accountNumber)}${field('IFSC','ifsc',m.ifsc)}
+      <br><button class="btn green" onclick="saveMoney()">Save Money Details</button>`;
+  }
+  if(adminTab==='website'){
+    b.innerHTML=`<h3>Website Text</h3>${field('Trust Name','trustNameIn',s.trustName)}${field('Tagline','taglineIn',s.tagline)}
+      <label>About</label><textarea id="aboutIn" rows="4">${esc(s.about)}</textarea>
+      <br><button class="btn green" onclick="STATE.trustName=v('trustNameIn');STATE.tagline=v('taglineIn');STATE.about=v('aboutIn');saveState().then(()=>toast('Saved ✅'))">Save</button>`;
+  }
+  if(adminTab==='sections'){
+    b.innerHTML=`<h3>New Sections / Fields</h3>`+(s.sections||[]).map((x,i)=>`<div class="item">${field('Title','secTitle'+i,x.title)}
+      <label>Text</label><textarea id="secText${i}" rows="3">${esc(x.text)}</textarea>
+      <div class="row" style="margin-top:8px"><button class="btn green" onclick="STATE.sections[${i}].title=v('secTitle${i}');STATE.sections[${i}].text=v('secText${i}');saveState().then(()=>toast('Saved ✅'))">Save</button>
+      <button class="btn" onclick="STATE.sections[${i}].hidden=!STATE.sections[${i}].hidden;saveState().then(renderAdmin)">${x.hidden?'Show':'Hide'}</button>
+      <button class="btn" onclick="STATE.sections.splice(${i},1);saveState().then(renderAdmin)">Delete</button></div></div>`).join('')
+      +`<h3 style="margin-top:16px">Add New Section</h3>${field('Title','newSecTitle','')}<label>Text</label><textarea id="newSecText" rows="3"></textarea>
+      <br><button class="btn green" onclick="STATE.sections.push({title:v('newSecTitle'),text:v('newSecText'),hidden:false});saveState().then(renderAdmin)">Add Section</button>`;
+  }
+  if(adminTab==='work'){
+    b.innerHTML=`<h3>Work Areas</h3>`+(s.workAreas||[]).map((w,i)=>`<div class="item">${field('Icon (emoji)','wIcon'+i,w.icon)}${field('Title','wTitle'+i,w.title)}${field('Text','wText'+i,w.text)}
+      <div class="row" style="margin-top:8px"><button class="btn green" onclick="STATE.workAreas[${i}]={icon:v('wIcon${i}'),title:v('wTitle${i}'),text:v('wText${i}')};saveState().then(()=>toast('Saved ✅'))">Save</button>
+      <button class="btn" onclick="STATE.workAreas.splice(${i},1);saveState().then(renderAdmin)">Delete</button></div></div>`).join('')
+      +`<br><button class="btn green" onclick="STATE.workAreas.push({icon:'⭐',title:'New Work',text:''});saveState().then(renderAdmin)">Add Work Area</button>`;
+  }
+  if(adminTab==='contact'){
+    const c=s.contact||{};
+    b.innerHTML=`<h3>Contact</h3>${field('Mobile','cMobile',c.mobile)}${field('WhatsApp','cWhatsapp',c.whatsapp)}${field('Email','cEmail',c.email)}${field('Address','cAddress',c.address)}
+      <br><button class="btn green" onclick="STATE.contact={mobile:v('cMobile'),whatsapp:v('cWhatsapp'),email:v('cEmail'),address:v('cAddress')};saveState().then(()=>toast('Saved ✅'))">Save Contact</button>`;
+  }
+}
+function v(id){return document.getElementById(id).value}
+async function deleteSubmission(id){await api('/api/admin',{method:'POST',body:JSON.stringify({action:'delete-submission',id})});await loadData();renderAdmin()}
+async function addMemberFromForm(name,mobile){STATE.members.push({name,mobile,work:'Volunteer',status:'Active'});await saveState();toast('Member added ✅');renderAdmin()}
+async function addMember(){STATE.members.push({name:v('newMName'),mobile:v('newMMobile'),work:v('newMWork'),status:'Active'});await saveState();renderAdmin()}
+async function saveMember(i){STATE.members[i]={name:v('mName'+i),mobile:v('mMobile'+i),work:v('mWork'+i),status:v('mStatus'+i)};await saveState();toast('Saved ✅')}
+async function deleteMember(i){STATE.members.splice(i,1);await saveState();renderAdmin()}
+async function moveMedia(i,d){const j=i+d;if(j<0||j>=STATE.media.length)return;[STATE.media[i],STATE.media[j]]=[STATE.media[j],STATE.media[i]];await saveState();renderAdmin()}
+function fileToDataUrl(input){return new Promise((res,rej)=>{const f=input.files[0];if(!f)return rej(new Error('Choose a photo first'));
+  const img=new Image();const url=URL.createObjectURL(f);
+  img.onload=()=>{const c=document.createElement('canvas');const scale=Math.min(1,1200/img.width);
+    c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    res(c.toDataURL('image/jpeg',0.82))};
+  img.onerror=rej;img.src=url})}
+async function addPhoto(){try{const url=await fileToDataUrl(document.getElementById('photoFile'));
+  STATE.media.push({type:'photo',url,caption:v('photoCaption')});await saveState();renderAdmin();toast('Photo added ✅')}catch(e){toast(e.message)}}
+async function addVideo(){STATE.media.push({type:'video',url:v('videoUrl'),caption:v('videoCaption')});await saveState();renderAdmin()}
+async function saveMoney(){try{const f=document.getElementById('qrFile');
+  if(f.files.length)STATE.money.qrImage=await fileToDataUrl(f);
+  STATE.money.upiId=v('upiId');STATE.money.bankName=v('bankName');STATE.money.accountName=v('accountName');
+  STATE.money.accountNumber=v('accountNumber');STATE.money.ifsc=v('ifsc');
+  await saveState();renderAdmin();toast('Money details saved ✅')}catch(e){toast(e.message)}}
+loadData();
+</script>
+</body>
+</html>
